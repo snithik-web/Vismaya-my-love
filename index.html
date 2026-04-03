@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>💖🥰 My Valentine 😘💘</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ffccd5, #ffe6f0);
+            overflow: hidden;
+            margin-top: 100px;
+            position: relative;
+            height: 100vh;
+        }
+
+        h1 {
+            font-size: 40px;
+            color: #ff3366;
+            animation: pop 1s infinite alternate;
+        }
+
+        @keyframes pop {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        button {
+            font-size: 18px;
+            padding: 12px 25px;
+            margin: 15px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .yes {
+            background-color: #ff4d88;
+            color: white;
+        }
+
+        .no {
+            background-color: #999;
+            color: white;
+            position: absolute;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 5s linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-10vh); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🥰💖 Vismaya, Will You Be My Valentine? 💖😘</h1>
+
+    <button class="yes" onclick="yesPage()">😍💞 Yes, My Baby 💞😘</button>
+    <button class="no" id="noBtn">🥺💔 No 💔😢</button>
+
+    <script>
+
+        // Floating Hearts 💖
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 400);
+
+        // YES PAGE 💘
+        function yesPage() {
+            document.body.innerHTML = `
+                <h1 style="font-size:50px; color:#ff0066; margin-top:150px;">
+                    😍💖 I LOVE YOU VISMAYAAA 💖😘
+                </h1>
+                <h2 style="color:#ff4d88;">
+                    🥰💘 Forever and Always 💘😘
+                </h2>
+                <h3>
+                    😘💞 You Are My Everything 💞😍
+                </h3>
+            `;
+        }
+
+        // MOBILE + DESKTOP RUN AWAY 😏
+        const noBtn = document.getElementById("noBtn");
+
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }
+
+        // For desktop
+        noBtn.addEventListener("mouseover", moveButton);
+
+        // For mobile (when trying to tap)
+        noBtn.addEventListener("touchstart", function(e) {
+            e.preventDefault();
+            moveButton();
+        });
+
+    </script>
+
+</body>
+</html>
